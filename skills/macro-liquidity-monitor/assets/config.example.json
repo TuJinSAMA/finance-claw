@@ -1,0 +1,20 @@
+{
+  "historical_weeks": 12,
+  "execution_frequency": "daily",
+  "triggers": {
+    "net_liquidity_weekly_drop_threshold": 5.0,
+    "sofr_critical_threshold": 5.5,
+    "move_index_critical_threshold": 130.0
+  },
+  "data_sources": {
+    "fred_base_url": "https://api.stlouisfed.org/fred",
+    "fred_api_key": "set_via_environment_variable",
+    "yahoo_use_proxy": false,
+    "timeout_seconds": 30
+  },
+  "alerting": {
+    "enable_console_output": true,
+    "enable_file_logging": false,
+    "log_file_path": "liquidity_alerts.log"
+  }
+}

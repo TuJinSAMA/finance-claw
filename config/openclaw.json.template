@@ -1,0 +1,133 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "minimax/MiniMax-M2.5"
+      },
+      "models": {
+        "minimax/MiniMax-M2.5": {
+          "alias": "Minimax"
+        },
+        "openrouter/auto": {
+          "alias": "OpenRouter"
+        }
+      },
+      "workspace": "/Users/ricky/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "researcher",
+        "name": "researcher",
+        "workspace": "/Users/ricky/.openclaw/workspace-researcher",
+        "agentDir": "/Users/ricky/.openclaw/agents/researcher/agent"
+      },
+      {
+        "id": "finance",
+        "name": "finance",
+        "workspace": "/Users/ricky/.openclaw/workspace-finance",
+        "agentDir": "/Users/ricky/.openclaw/agents/finance/agent"
+      }
+    ]
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "researcher",
+        "finance"
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "researcher",
+      "match": {
+        "channel": "telegram",
+        "accountId": "researcher"
+      }
+    },
+    {
+      "agentId": "finance",
+      "match": {
+        "channel": "telegram",
+        "accountId": "finance"
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "groupAllowFrom": [
+        "*"
+      ],
+      "groupPolicy": "allowlist",
+      "streaming": "off",
+      "accounts": {
+        "researcher": {
+          "enabled": true,
+          "dmPolicy": "pairing",
+          "botToken": "YOUR_TELEGRAM_BOT_TOKEN_LUUZH",
+          "groupPolicy": "allowlist",
+          "streaming": "off"
+        },
+        "finance": {
+          "enabled": true,
+          "dmPolicy": "pairing",
+          "botToken": "YOUR_TELEGRAM_BOT_TOKEN_FINANCE",
+          "groupPolicy": "allowlist",
+          "streaming": "off"
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_GATEWAY_TOKEN"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "calendar.add",
+        "contacts.add",
+        "reminders.add"
+      ]
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      }
+    }
+  }
+}

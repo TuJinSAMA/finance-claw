@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# OpenClaw
+.obsidian/
+.git/
+.clawhub/
+
+# Credentials (never commit!)
+.env
+credentials/
+openclaw.json

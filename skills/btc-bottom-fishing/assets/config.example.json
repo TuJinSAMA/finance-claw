@@ -1,0 +1,30 @@
+{
+  "thresholds": {
+    "rsi_daily": 30,
+    "rsi_weekly": 35,
+    "volume_ratio": 1.0,
+    "mvrv": 1.0,
+    "panic_score": 75,
+    "mining_price_ratio": 1.2,
+    "lth_signals_min": 2
+  },
+  "trigger_rules": {
+    "staged_entry_min": 4,
+    "heavy_entry_min": 5
+  },
+  "position_sizing": {
+    "strong": {"min": 0.30, "max": 0.50},
+    "medium": {"min": 0.15, "max": 0.30},
+    "weak": {"min": 0.05, "max": 0.15},
+    "none": {"min": 0, "max": 0}
+  },
+  "mining": {
+    "block_reward": 3.125,
+    "electricity_cost_kwh": 0.05,
+    "miners": {
+      "S19_Pro": {"hashrate_th": 110, "power_w": 3250},
+      "S19_XP": {"hashrate_th": 140, "power_w": 3010},
+      "S21": {"hashrate_th": 200, "power_w": 3500}
+    }
+  }
+}

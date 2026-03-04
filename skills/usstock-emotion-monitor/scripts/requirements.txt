@@ -1,0 +1,8 @@
+requests
+openpyxl
+beautifulsoup4
+fredapi
+ofrapi
+pandas
+numpy
+lxml
